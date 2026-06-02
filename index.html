@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TB Drug Optimisation — Haryana</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0F1A;--s:#111827;--s2:#1a2235;--bd:#1e2d45;--teal:#14B8A6;--amber:#F59E0B;--red:#EF4444;--green:#10B981;--text:#E2E8F0;--muted:#64748B;--white:#fff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;display:flex;height:100vh;overflow:hidden;}
+.sidebar{width:200px;min-width:200px;background:var(--s);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:20px 0;}
+.logo{padding:0 18px 20px;border-bottom:1px solid var(--bd);}
+.logo-tag{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-weight:600;}
+.logo-title{font-family:'DM Serif Display',serif;font-size:14px;color:var(--white);margin-top:4px;line-height:1.4;}
+nav{padding:16px 10px;flex:1;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:7px;cursor:pointer;font-size:12px;color:var(--muted);margin-bottom:2px;transition:all .2s;}
+.nav-item:hover{background:var(--s2);color:var(--text);}
+.nav-item.active{background:rgba(20,184,166,0.12);color:var(--teal);}
+.dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.sf{padding:14px 18px;border-top:1px solid var(--bd);font-size:10px;color:var(--muted);}
+.main{flex:1;overflow-y:auto;padding:28px;}
+.sec{display:none;animation:fi .25s ease;}
+.sec.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.pl{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-weight:600;margin-bottom:6px;}
+.pt{font-family:'DM Serif Display',serif;font-size:26px;color:var(--white);margin-bottom:20px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.card{background:var(--s);border:1px solid var(--bd);border-radius:10px;padding:16px;}
+.cl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;}
+.cv{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:600;color:var(--white);}
+.cv.t{color:var(--teal);}.cv.a{color:var(--amber);}.cv.r{color:var(--red);}.cv.g{color:var(--green);}
+.cs{font-size:11px;color:var(--muted);margin-top:3px;}
+.cw{background:var(--s);border:1px solid var(--bd);border-radius:10px;padding:20px;}
+.ct{font-size:13px;font-weight:600;color:var(--white);margin-bottom:3px;}
+.cs2{font-size:11px;color:var(--muted);margin-bottom:14px;}
+canvas{max-height:220px;}
+.mb{margin-bottom:14px;}
+.mt{margin-top:14px;}
+.hero{background:linear-gradient(135deg,#0d1f3c 0%,#0f2a2a 100%);border:1px solid var(--bd);border-radius:14px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(20,184,166,0.12) 0%,transparent 70%);}
+.ht{font-family:'DM Serif Display',serif;font-size:28px;color:var(--white);line-height:1.2;max-width:520px;margin-bottom:10px;}
+.ht em{color:var(--teal);font-style:normal;}
+.hd{font-size:13px;color:#94a3b8;max-width:480px;line-height:1.6;margin-bottom:18px;}
+.pill{display:inline-flex;padding:5px 12px;background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.3);border-radius:16px;font-size:11px;color:var(--teal);margin-right:6px;}
+.tabs{display:flex;gap:6px;margin-bottom:18px;}
+.tab{padding:7px 16px;border-radius:7px;cursor:pointer;font-size:12px;background:var(--s);border:1px solid var(--bd);color:var(--muted);transition:all .2s;}
+.tab.active{background:rgba(20,184,166,0.12);border-color:var(--teal);color:var(--teal);}
+.find{background:var(--s);border:1px solid var(--bd);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:12px;}
+.fn{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin-bottom:4px;}
+.ft{font-size:14px;font-weight:600;color:var(--white);margin-bottom:6px;}
+.fd{font-size:12px;color:var(--muted);line-height:1.6;}
+.hl{color:var(--amber);font-family:'JetBrains Mono',monospace;font-weight:600;}
+.rec{background:var(--s);border:1px solid var(--bd);border-radius:10px;padding:20px;margin-bottom:12px;display:flex;gap:16px;}
+.rn{width:28px;height:28px;min-width:28px;background:rgba(20,184,166,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--teal);}
+.rt{font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.rd{font-size:12px;color:var(--muted);line-height:1.6;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{text-align:left;padding:10px 14px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--bd);}
+td{padding:12px 14px;border-bottom:1px solid var(--bd);color:var(--text);}
+tr:last-child td{border-bottom:none;}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-family:'JetBrains Mono',monospace;}
+.bg{background:rgba(16,185,129,0.12);color:var(--green);}
+.br{background:rgba(239,68,68,0.12);color:var(--red);}
+.ba{background:rgba(245,158,11,0.12);color:var(--amber);}
+.flow{display:flex;align-items:center;justify-content:center;gap:0;padding:16px 0;flex-wrap:wrap;}
+.fbox{text-align:center;padding:10px 14px;border-radius:8px;font-size:11px;}
+.farr{font-size:18px;color:var(--muted);padding:0 10px;}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);line-height:2;}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-tag">IPM Summer Project</div>
+    <div class="logo-title">TB Drug Inventory Optimisation</div>
+  </div>
+  <nav>
+    <div class="nav-item active" onclick="show('overview',this)"><div class="dot"></div>Overview</div>
+    <div class="nav-item" onclick="show('problem',this)"><div class="dot"></div>Problem</div>
+    <div class="nav-item" onclick="show('model',this)"><div class="dot"></div>LP Model</div>
+    <div class="nav-item" onclick="show('scenarios',this)"><div class="dot"></div>Scenarios</div>
+    <div class="nav-item" onclick="show('findings',this)"><div class="dot"></div>Findings</div>
+    <div class="nav-item" onclick="show('recs',this)"><div class="dot"></div>Recommendations</div>
+    <div class="nav-item" onclick="show('ai',this)"><div class="dot"></div>AI Integration</div>
+  </nav>
+  <div class="sf">Haryana NTEP · 2023</div>
+</div>
+<div class="main">
+
+<!-- OVERVIEW -->
+<div id="overview" class="sec active">
+  <div class="hero">
+    <div class="ht">Optimising <em>Last-Mile</em> TB Drug Allocation in Haryana</div>
+    <div class="hd">LP model for cost-optimal DOTS drug distribution across 4 District TB Centres within a verified Rs. 20 lakh budget.</div>
+    <span class="pill">Prescriptive AI</span><span class="pill">Python · PuLP</span><span class="pill">4 Districts · 2023</span>
+  </div>
+  <div class="g4 mb">
+    <div class="card"><div class="cl">Total TB Cases</div><div class="cv t">23,350</div><div class="cs">4 districts · 2023</div></div>
+    <div class="card"><div class="cl">Transport Budget</div><div class="cv a">₹20L</div><div class="cs">NHM PIP · FMR 14.2.12</div></div>
+    <div class="card"><div class="cl">Decision Variables</div><div class="cv">32</div><div class="cs">8 types × 4 districts</div></div>
+    <div class="card"><div class="cl">Total Constraints</div><div class="cv">79</div><div class="cs">7 constraint categories</div></div>
+  </div>
+  <div class="g2">
+    <div class="cw"><div class="ct">District TB Burden 2023</div><div class="cs2">Cases by district</div><canvas id="c1"></canvas></div>
+    <div class="cw"><div class="ct">System Cost by Scenario</div><div class="cs2">Total cost comparison</div><canvas id="c2"></canvas></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<div id="problem" class="sec">
+  <div class="pl">Context</div><div class="pt">The Problem</div>
+  <div class="g3 mb">
+    <div class="card"><div class="cl">India's Global TB Share</div><div class="cv r">26%</div><div class="cs">2.6M cases in 2024</div></div>
+    <div class="card"><div class="cl">Haryana Rate vs National</div><div class="cv a">261 vs 178.8</div><div class="cs">per 1,00,000 population</div></div>
+    <div class="card"><div class="cl">Stockout Effect on Cure Rate</div><div class="cv r">−2.14%</div><div class="cs">per 10% stockout rise</div></div>
+  </div>
+  <div class="cw mb"><div class="ct">District Profile — Cases vs Distance from Panchkula</div><div class="cs2">Distance drives transport cost and determines which district is most vulnerable</div><canvas id="c3"></canvas></div>
+  <div class="cw"><div class="ct">Supply Chain Flow</div><div class="cs2">Drugs are free from Delhi — the problem is last-mile allocation</div>
+    <div class="flow">
+      <div class="fbox" style="background:rgba(20,184,166,0.1);border:1px solid var(--teal);color:var(--teal);">Central TB Division<br><span style="font-size:9px;color:var(--muted)">Delhi · Free Supply</span></div>
+      <div class="farr">→</div>
+      <div class="fbox" style="background:rgba(20,184,166,0.1);border:1px solid var(--teal);color:var(--teal);">State Drug Store<br><span style="font-size:9px;color:var(--muted)">Panchkula · ₹20L</span></div>
+      <div class="farr" style="color:var(--amber)">⚠→</div>
+      <div class="fbox" style="background:rgba(245,158,11,0.1);border:1px solid var(--amber);color:var(--amber);">4 Districts<br><span style="font-size:9px;color:var(--muted)">No framework</span></div>
+      <div class="farr">→</div>
+      <div class="fbox" style="background:rgba(239,68,68,0.1);border:1px solid var(--red);color:var(--red);">23,350 Patients<br><span style="font-size:9px;color:var(--muted)">Treatment risk</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODEL -->
+<div id="model" class="sec">
+  <div class="pl">Methodology</div><div class="pt">The LP Model</div>
+  <div class="g2 mb">
+    <div class="card"><div class="cl">Objective Function</div><div class="mono" style="margin-top:8px;">Min Z = Σ t_j(Q4_j + Q3_j)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Σ(2.40·I4_j + 1.68·I3_j)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Σ 50·(S4_j + S3_j)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Σ 20·(U4_j + U3_j)</div></div>
+    <div class="card" style="border-top:3px solid var(--amber)"><div class="cl">Key Research Constraint</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--amber);margin:10px 0;">Q3_j = 2 × Q4_j</div><div style="font-size:12px;color:var(--muted);line-height:1.6;">Both DOTS drugs must be stocked simultaneously. Missing 3FDC = no patient can complete treatment. This constraint is what makes this model clinically realistic.</div></div>
+  </div>
+  <div class="g2">
+    <div class="cw"><div class="ct">Constraint Breakdown</div><div class="cs2">79 constraints across 7 types</div><canvas id="c4"></canvas></div>
+    <div class="cw"><div class="ct">Annual Drug Demand</div><div class="cs2">4FDC and 3FDC tablets required (thousands)</div><canvas id="c5"></canvas></div>
+  </div>
+</div>
+
+<!-- SCENARIOS -->
+<div id="scenarios" class="sec">
+  <div class="pl">Results</div><div class="pt">Scenario Analysis</div>
+  <div class="tabs">
+    <div class="tab active" onclick="sc(0,this)">Base Case</div>
+    <div class="tab" onclick="sc(1,this)">Budget Cut −20%</div>
+    <div class="tab" onclick="sc(2,this)">Tighter Service Level</div>
+  </div>
+  <div id="sc-out"></div>
+</div>
+
+<!-- FINDINGS -->
+<div id="findings" class="sec">
+  <div class="pl">Analysis</div><div class="pt">Key Findings</div>
+  <div class="find"><div class="fn">Finding 1</div><div class="ft">Budget is adequate — but only just</div><div class="fd">Base case: <span class="hl">zero stockouts</span>, budget utilisation <span class="hl">99.9%</span>. Shadow price = 0. No resilience margin.</div></div>
+  <div class="find" style="border-left-color:var(--red)"><div class="fn" style="color:var(--red)">Finding 2</div><div class="ft">−20% budget → 10× cost increase</div><div class="fd">Rs. 4L saved triggers Rs. 2.55Cr in penalties. Shadow price: <span class="hl">Rs. 83.63</span>. ROI of transport budget: <span class="hl">638:1</span>.</div></div>
+  <div class="find" style="border-left-color:var(--amber)"><div class="fn" style="color:var(--amber)">Finding 3</div><div class="ft">Gurugram absorbs all stockout risk</div><div class="fd">Under budget cut, <span class="hl">1,31,654 tablet stockout</span> (~2,194 patients) — all in Gurugram. Other districts: zero. Cause: <span class="hl">260 km</span> distance = highest cost node.</div></div>
+  <div class="find" style="border-left-color:var(--green)"><div class="fn" style="color:var(--green)">Finding 4</div><div class="ft">45-day buffer shifts binding constraint from budget to supply</div><div class="fd">Budget shadow price = <span class="hl">0</span>. 3FDC supply constraint binding at Rs. 26.23. More money won't help — need more drugs from CTD Delhi.</div></div>
+  <div class="find"><div class="fn">Finding 5</div><div class="ft">Joint constraint doubles every failure</div><div class="fd">4FDC stockout automatically creates <span class="hl">2× 3FDC shortfall</span>. Affected patients lose the complete treatment course — not just one drug.</div></div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div id="recs" class="sec">
+  <div class="pl">Policy Output</div><div class="pt">Recommendations</div>
+  <div class="g3 mb">
+    <div class="card"><div class="cl">ROI of Transport Budget</div><div class="cv g">638:1</div><div class="cs">Rs. 1 saves Rs. 83.63</div></div>
+    <div class="card"><div class="cl">Patients at Risk</div><div class="cv r">2,194</div><div class="cs">Gurugram · budget cut</div></div>
+    <div class="card"><div class="cl">Binding Constraint at 45-day SL</div><div class="cv a">Supply</div><div class="cs">Not budget</div></div>
+  </div>
+  <div class="rec"><div class="rn">1</div><div><div class="rt">Protect Rs. 20L transport budget as a clinical expenditure</div><div class="rd">Shadow price proves cutting Rs. 4L costs Rs. 2.55Cr. Transport line in NHM PIP FMR 14.2.12 must be non-negotiable.</div></div></div>
+  <div class="rec"><div class="rn">2</div><div><div class="rt">Create a dedicated distance-weighted reserve for Gurugram</div><div class="rd">Tag a two-month supply reserve specifically for Gurugram at the State Drug Store. Record-keeping change only — no extra budget required.</div></div></div>
+  <div class="rec"><div class="rn">3</div><div><div class="rt">Request higher CTD supply allocation before raising service level targets</div><div class="rd">At 45-day buffer, problem is supply not budget. Formally request increased Central TB Division allocation using shadow price data as evidence.</div></div></div>
+  <div class="cw mt"><div class="ct">The Cliff Edge</div><div class="cs2">Cost escalates catastrophically below Rs. 20L</div><canvas id="c6"></canvas></div>
+</div>
+
+<!-- AI INTEGRATION -->
+<div id="ai" class="sec">
+  <div class="pl">AI in this Project</div><div class="pt">AI Integration</div>
+  <div class="g2 mb">
+    <div class="cw" style="border-left:3px solid var(--bd)">
+      <div class="ct">Predictive AI</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8;">ML · Deep Learning · NLP · Decision Trees<br><em style="color:#475569">Answers: What will happen?</em></div>
+    </div>
+    <div class="cw" style="border-left:3px solid var(--teal)">
+      <div class="ct" style="color:var(--teal)">Prescriptive AI ← This Project</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8;">Linear Programming · Optimisation · OR<br><em style="color:var(--teal)">Answers: What should we do?</em></div>
+    </div>
+  </div>
+  <div class="g4 mb">
+    <div class="card" style="border-top:3px solid var(--teal)"><div class="cl">Claude</div><div style="font-size:12px;color:var(--teal);font-weight:600;margin-bottom:6px;">Anthropic</div><div style="font-size:11px;color:var(--muted);line-height:1.7;">LP formulation · Model debugging · 3 errors corrected</div></div>
+    <div class="card" style="border-top:3px solid var(--amber)"><div class="cl">Perplexity AI</div><div style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:6px;">Perplexity</div><div style="font-size:11px;color:var(--muted);line-height:1.7;">Source-verified data · Every parameter traced to origin</div></div>
+    <div class="card" style="border-top:3px solid var(--green)"><div class="cl">Consensus</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:6px;">consensus.app</div><div style="font-size:11px;color:var(--muted);line-height:1.7;">Peer-reviewed literature · Bridgelall 2022 identified</div></div>
+    <div class="card" style="border-top:3px solid #8B5CF6"><div class="cl">NotebookLM</div><div style="font-size:12px;color:#8B5CF6;font-weight:600;margin-bottom:6px;">Google</div><div style="font-size:11px;color:var(--muted);line-height:1.7;">Extracted Rs. 20L budget from 200-page NHM PIP PDF</div></div>
+  </div>
+  <div class="g2 mb">
+    <div class="cw"><div class="ct">AI Tool Usage by Stage</div><div class="cs2">Intensity of use across project phases</div><canvas id="c7"></canvas></div>
+    <div class="cw">
+      <div class="ct">Key Contributions</div><div class="cs2">12 prompts documented · All outputs independently verified</div>
+      <table style="margin-top:8px;">
+        <tr><th>Tool</th><th>Contribution</th></tr>
+        <tr><td><span class="badge bg">Claude</span></td><td style="font-size:11px;color:var(--muted)">Identified 3 structural model errors</td></tr>
+        <tr><td><span class="badge ba">Perplexity</span></td><td style="font-size:11px;color:var(--muted)">Verified Haryana rate: 261/lakh</td></tr>
+        <tr><td><span class="badge bg" style="background:rgba(16,185,129,0.12);color:var(--green)">Consensus</span></td><td style="font-size:11px;color:var(--muted)">Found LP methodology papers</td></tr>
+        <tr><td><span class="badge" style="background:rgba(139,92,246,0.12);color:#8B5CF6">NotebookLM</span></td><td style="font-size:11px;color:var(--muted)">Extracted Rs. 20L from PIP FMR 14.2.12</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card"><div class="cl">Prompts Documented</div><div class="cv t">12</div><div class="cs">Full log in Annexure E</div></div>
+    <div class="card"><div class="cl">Errors Found via AI</div><div class="cv a">3</div><div class="cs">All corrected before submission</div></div>
+    <div class="card"><div class="cl">AI Outputs Verified</div><div class="cv g">100%</div><div class="cs">No verbatim use without check</div></div>
+  </div>
+</div>
+
+</div>
+<script>
+Chart.defaults.color='#64748B';Chart.defaults.borderColor='#1e2d45';Chart.defaults.font.family='DM Sans';
+function show(id,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));document.getElementById(id).classList.add('active');el.classList.add('active');if(id==='scenarios')render();}
+new Chart(document.getElementById('c1'),{type:'bar',data:{labels:['Gurugram','Faridabad','Karnal','Kurukshetra'],datasets:[{data:[7605,8031,5622,2092],backgroundColor:['rgba(20,184,166,0.8)','rgba(20,184,166,0.6)','rgba(20,184,166,0.4)','rgba(20,184,166,0.25)'],borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#1e2d45'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('c2'),{type:'bar',data:{labels:['Base Case','Budget Cut','Tighter SL'],datasets:[{data:[2660985,28257159,6011743],backgroundColor:['rgba(16,185,129,0.7)','rgba(239,68,68,0.7)','rgba(245,158,11,0.7)'],borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#1e2d45'},ticks:{callback:v=>'₹'+(v/100000).toFixed(0)+'L'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('c3'),{type:'bubble',data:{datasets:[{label:'Gurugram',data:[{x:260,y:7605,r:20}],backgroundColor:'rgba(239,68,68,0.7)'},{label:'Faridabad',data:[{x:230,y:8031,r:22}],backgroundColor:'rgba(245,158,11,0.7)'},{label:'Karnal',data:[{x:130,y:5622,r:15}],backgroundColor:'rgba(20,184,166,0.7)'},{label:'Kurukshetra',data:[{x:160,y:2092,r:8}],backgroundColor:'rgba(20,184,166,0.4)'}]},options:{scales:{x:{title:{display:true,text:'Distance from Panchkula (km)',color:'#64748b'},grid:{color:'#1e2d45'}},y:{title:{display:true,text:'TB Cases 2023',color:'#64748b'},grid:{color:'#1e2d45'}}},plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}}}});
+new Chart(document.getElementById('c4'),{type:'doughnut',data:{labels:['Non-negativity (32)','Inv. Balance (8)','Capacity (8)','Service Level (8)','Shelf Life (8)','Joint Avail. (4)','Supply (2)','Budget (1)'],datasets:[{data:[32,8,8,8,8,4,2,1],backgroundColor:['#0d9488','#14B8A6','#2dd4bf','#5eead4','#99f6e4','#f59e0b','#fbbf24','#fcd34d'],borderWidth:0}]},options:{plugins:{legend:{position:'right',labels:{font:{size:10},boxWidth:10,color:'#94a3b8'}}},cutout:'60%'}});
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:['Gurugram','Faridabad','Karnal','Kurukshetra'],datasets:[{label:'4FDC (000s)',data:[456.3,481.9,337.3,125.5],backgroundColor:'rgba(20,184,166,0.7)',borderRadius:4},{label:'3FDC (000s)',data:[912.6,963.7,674.6,251.0],backgroundColor:'rgba(245,158,11,0.5)',borderRadius:4}]},options:{plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}},scales:{y:{grid:{color:'#1e2d45'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('c6'),{type:'line',data:{labels:['₹20L','₹19L','₹18L','₹17L','₹16L'],datasets:[{data:[2660985,2660985,2660985,6000000,28257159],borderColor:'#EF4444',backgroundColor:'rgba(239,68,68,0.08)',fill:true,tension:0.3,pointRadius:5,pointBackgroundColor:'#EF4444'}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#1e2d45'},ticks:{callback:v=>'₹'+(v/100000).toFixed(0)+'L'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('c7'),{type:'bar',data:{labels:['Scoping','Literature','Data','Formulation','Debugging','Writing'],datasets:[{label:'Claude',data:[3,1,1,5,5,4],backgroundColor:'rgba(20,184,166,0.7)',borderRadius:3},{label:'Perplexity',data:[1,2,5,2,0,1],backgroundColor:'rgba(245,158,11,0.6)',borderRadius:3},{label:'Consensus',data:[1,5,1,1,0,1],backgroundColor:'rgba(16,185,129,0.6)',borderRadius:3},{label:'NotebookLM',data:[0,1,4,1,0,0],backgroundColor:'rgba(139,92,246,0.6)',borderRadius:3}]},options:{plugins:{legend:{labels:{color:'#94a3b8',font:{size:10}}}},scales:{y:{grid:{color:'#1e2d45'}},x:{grid:{display:false}}}}});
+const S=[
+  {b:'₹20,00,000',sl:'30 days',cost:'₹26,60,985',cc:'g',rows:[['Gurugram','4,55,779','4,56,300','37,504','0','0'],['Faridabad','4,81,310','4,81,860','39,605','0','0'],['Karnal','3,36,935','3,37,320','27,725','0','0'],['Kurukshetra','1,25,377','1,25,520','10,317','0','0']],sp:'0.00 — non-binding',ins:'Zero stockouts. 99.9% budget utilisation.',ic:'var(--green)'},
+  {b:'₹16,00,000',sl:'30 days',cost:'₹2,82,57,159',cc:'r',rows:[['Gurugram','2,86,621','4,56,300','0','1,31,654','37,504'],['Faridabad','4,41,705','4,81,860','0','0','39,605'],['Karnal','3,09,210','3,37,320','0','0','27,725'],['Kurukshetra','1,15,060','1,25,520','0','0','10,317']],sp:'Rs. 83.63 → ROI = 638:1',ins:'Gurugram stockout: 1,31,654 tablets (~2,194 patients).',ic:'var(--red)'},
+  {b:'₹20,00,000',sl:'45 days',cost:'₹60,11,743',cc:'a',rows:[['Gurugram','4,18,555','4,56,300','280','0','55,976'],['Faridabad','5,01,112','4,81,860','59,407','0','0'],['Karnal','3,50,797','3,37,320','41,587','0','0'],['Kurukshetra','1,30,535','1,25,520','15,475','0','0']],sp:'0.00 — 3FDC supply binding (Rs. 26.23)',ins:'Budget not the issue. Need more drugs from CTD Delhi.',ic:'var(--amber)'}
+];
+let cur=0;
+function sc(i,el){cur=i;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
+function render(){const s=S[cur];document.getElementById('sc-out').innerHTML=`<div class="g3 mb"><div class="card"><div class="cl">Budget</div><div class="cv a">${s.b}</div></div><div class="card"><div class="cl">Min Service Level</div><div class="cv">${s.sl}</div></div><div class="card"><div class="cl">Total Cost</div><div class="cv ${s.cc}">${s.cost}</div></div></div><div class="cw mb"><div class="ct">Allocation Results</div><div class="cs2">Q4 = allocated · D4 = demand · S4 = stockout · U4 = safety deficit</div><table><tr><th>District</th><th>Q4</th><th>D4</th><th>I4</th><th>S4</th><th>U4</th></tr>${s.rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="badge ${r[4]==='0'?'bg':'br'}">${r[4]}</span></td><td><span class="badge ${r[5]==='0'?'bg':'ba'}">${r[5]}</span></td></tr>`).join('')}</table></div><div class="g2"><div class="card"><div class="cl">Budget Shadow Price</div><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);margin-top:8px;">${s.sp}</div></div><div class="card" style="border-left:3px solid ${s.ic}"><div class="cl">Key Insight</div><div style="font-size:12px;color:#94a3b8;margin-top:6px;">${s.ins}</div></div></div>`;}
+render();
+</script>
+</body>
+</html>
